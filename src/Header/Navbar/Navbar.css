@@ -1,0 +1,385 @@
+/* ═══════════════════════════════════════════════
+   Navbar.css — EasyFolio Navbar (Icons-Only Build)
+   Author : Govind Mishra Portfolio
+   Version: 2.0 — fully optimised
+═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap');
+
+/* ─── Custom Properties ─── */
+:root {
+  --ef-bg:          rgba(12, 18, 32, 0.78);
+  --ef-bg-scrolled: rgba(10, 15, 27, 0.96);
+  --ef-border:      rgba(245, 158, 11, 0.18);
+  --ef-accent:      #f59e0b;
+  --ef-accent2:     #fbbf24;
+  --ef-text:        #94a3b8;
+  --ef-text-hi:     #f1f5f9;
+  --ef-radius:      12px;
+  --ef-radius-sm:   8px;
+  --ef-t:           0.28s cubic-bezier(.4,0,.2,1);
+  --ef-icon-size:   1.25rem;
+  --ef-link-size:   44px;
+  --font-body:      'Outfit', sans-serif;
+}
+
+/* ─── Base ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Navbar Shell ─── */
+.ef-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  width: 100%;
+  background: var(--ef-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--ef-border);
+  padding: 0.7rem 0;
+  font-family: var(--font-body);
+  transition:
+    background var(--ef-t),
+    box-shadow var(--ef-t),
+    padding var(--ef-t);
+  box-shadow:
+    0 1px 0 rgba(245,158,11,.10),
+    0 4px 28px rgba(0,0,0,.22);
+  will-change: background, box-shadow;
+}
+
+.ef-navbar--scrolled {
+  background: var(--ef-bg-scrolled);
+  padding: 0.45rem 0;
+  box-shadow:
+    0 1px 0 rgba(245,158,11,.15),
+    0 6px 36px rgba(0,0,0,.38);
+}
+
+/* ─── Inner wrapper: single horizontal row ─── */
+.ef-navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;   /* entire content centered */
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  position: relative;
+}
+
+/* ─── Collapse wrapper (desktop: always visible) ─── */
+.ef-collapse {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* ─── Nav list ─── */
+.ef-nav {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 0.25rem;
+}
+
+.ef-nav__item {
+  position: relative;
+}
+
+/* ─── Nav link (icon button) ─── */
+.ef-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width:  var(--ef-link-size);
+  height: var(--ef-link-size);
+  border-radius: var(--ef-radius-sm);
+  border: 1px solid transparent;
+  color: var(--ef-text);
+  font-size: var(--ef-icon-size);
+  text-decoration: none;
+  transition:
+    color            var(--ef-t),
+    background       var(--ef-t),
+    border-color     var(--ef-t),
+    transform        var(--ef-t),
+    box-shadow       var(--ef-t);
+  cursor: pointer;
+}
+
+.ef-nav__link i {
+  pointer-events: none;
+  line-height: 1;
+}
+
+.ef-nav__link:hover {
+  color: var(--ef-accent2);
+  background: rgba(245,158,11,.08);
+  border-color: var(--ef-border);
+  transform: translateY(-2px);
+}
+
+/* ── Active state ── */
+.ef-nav__link--active {
+  color: var(--ef-text-hi) !important;
+  background: rgba(245,158,11,.13);
+  border-color: rgba(245,158,11,.28);
+  box-shadow: 0 0 12px rgba(245,158,11,.18);
+}
+
+/* ── Active bottom bar ── */
+.ef-nav__link--active::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ef-accent), var(--ef-accent2));
+}
+
+/* ══════════════════════════════════
+   HOME ICON — yellow blink effect
+══════════════════════════════════ */
+@keyframes ef-home-blink {
+  0%,  100% { color: var(--ef-accent);  text-shadow: 0 0 12px rgba(245,158,11,.75); }
+  50%        { color: var(--ef-text);   text-shadow: none; }
+}
+
+.ef-nav__link--home {
+  color: var(--ef-accent);
+}
+
+.ef-nav__link--home i {
+  animation: ef-home-blink 1.8s ease-in-out infinite;
+}
+
+/* Stop blink when it is the active page */
+.ef-nav__link--home.ef-nav__link--active i {
+  animation: none;
+  color: var(--ef-accent);
+  text-shadow: 0 0 14px rgba(245,158,11,.80);
+}
+
+/* ─── Tooltip ─── */
+.ef-nav__tooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: rgba(12,18,32,.92);
+  border: 1px solid var(--ef-border);
+  color: var(--ef-text-hi);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity       0.2s ease,
+    transform     0.2s ease;
+  z-index: 100;
+}
+
+.ef-nav__link:hover .ef-nav__tooltip,
+.ef-social__link:hover .ef-nav__tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ─── Divider between nav & social ─── */
+.ef-collapse::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 26px;
+  background: var(--ef-border);
+  flex-shrink: 0;
+}
+
+/* ─── Social ─── */
+.ef-social {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.ef-social__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width:  40px;
+  height: 40px;
+  border-radius: var(--ef-radius-sm);
+  border: 1px solid transparent;
+  color: var(--ef-text);
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition:
+    color        var(--ef-t),
+    background   var(--ef-t),
+    border-color var(--ef-t),
+    transform    var(--ef-t);
+}
+
+.ef-social__link:hover {
+  color: var(--ef-accent);
+  background: rgba(245,158,11,.08);
+  border-color: var(--ef-border);
+  transform: translateY(-2px);
+}
+
+/* ─── Mobile Toggler (hidden on desktop) ─── */
+.ef-toggler {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid var(--ef-border);
+  border-radius: var(--ef-radius-sm);
+  padding: 8px 10px;
+  cursor: pointer;
+  position: absolute;
+  right: 1.25rem;
+  transition: background var(--ef-t), border-color var(--ef-t);
+}
+
+.ef-toggler span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--ef-text-hi);
+  border-radius: 2px;
+  transition: transform var(--ef-t), opacity var(--ef-t);
+  transform-origin: center;
+}
+
+.ef-toggler:hover {
+  background: rgba(245,158,11,.10);
+  border-color: var(--ef-accent);
+}
+
+.ef-toggler--open span:nth-child(1) { transform: translateY(7px) rotate(45deg);  }
+.ef-toggler--open span:nth-child(2) { opacity: 0; transform: scaleX(0);          }
+.ef-toggler--open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg);}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — tablet / mobile
+═══════════════════════════════════════ */
+@media (max-width: 991.98px) {
+
+  /* show hamburger */
+  .ef-toggler { display: flex; }
+
+  /* ── collapsed state ── */
+  .ef-collapse {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: column;
+    gap: 1rem;
+    background: rgba(10, 15, 28, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--ef-border);
+    border-radius: var(--ef-radius);
+    padding: 0;
+    width: max-content;
+    min-width: 220px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      max-height  0.38s cubic-bezier(.4,0,.2,1),
+      opacity     0.28s ease,
+      padding     0.35s ease;
+    box-shadow: 0 12px 40px rgba(0,0,0,.45);
+    z-index: 999;
+  }
+
+  /* ── expanded state ── */
+  .ef-collapse--open {
+    max-height: 520px;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 20px;
+  }
+
+  /* hide divider on mobile */
+  .ef-collapse::before { display: none; }
+
+  /* stack nav icons in a grid */
+  .ef-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .ef-nav__link {
+    width: 50px;
+    height: 50px;
+    font-size: 1.35rem;
+    border: 1px solid var(--ef-border);
+    background: rgba(245,158,11,.04);
+  }
+
+  /* always show tooltip text on mobile (below icon) */
+  .ef-nav__tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    position: static;
+    transform: none;
+    display: block;
+    text-align: center;
+    background: transparent;
+    border: none;
+    font-size: 0.68rem;
+    color: var(--ef-text);
+    padding: 2px 0 0;
+  }
+
+  .ef-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ef-social { justify-content: center; }
+  .ef-social__link { width: 46px; height: 46px; font-size: 1.15rem; }
+}
+
+@media (max-width: 480px) {
+  .ef-navbar__inner { padding: 0 1rem; }
+  .ef-collapse--open { padding: 16px; min-width: 180px; }
+}
+
+/* ─── Focus-visible ring (accessibility) ─── */
+.ef-nav__link:focus-visible,
+.ef-social__link:focus-visible,
+.ef-toggler:focus-visible {
+  outline: 2px solid var(--ef-accent);
+  outline-offset: 3px;
+}
+
+/* ─── Reduce motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .ef-nav__link--home i { animation: none; color: var(--ef-accent); }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
