@@ -470,7 +470,7 @@ const Contact = () => {
 
       // Reset form
       setFormData({ name: "", email: "", subject: "", message: "" });
-    } catch (error) {
+    } catch {
       setStatus({
         type: "error",
         message: "Something went wrong. Please try again or email me directly.",

@@ -427,8 +427,6 @@ const Testimonials = () => {
     setCurrentIndex(index);
   };
 
-  const currentTestimonial = TESTIMONIALS[currentIndex];
-
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
